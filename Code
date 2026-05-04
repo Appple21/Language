@@ -1,0 +1,120 @@
+rtrn = ''
+def run_code(program, bufer=""):
+    global rtrn
+    rtrn = ""
+    l = []
+    x, y = None, None
+    for i in range(10):
+        l.append([])
+        for j in range(10):
+            l[i].append(0)
+    i = 0
+    while i != len(program):
+        if program[i] == 'i':
+            ls = program[i + 2:i + 6].split(', ')
+            ls[0] = int(ls[0])
+            ls[1] = int(ls[1])
+            if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                l[ls[1]][ls[0]] += 1
+                l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                if l[ls[1]][ls[0]] == 256:
+                    l[ls[1]][ls[0]] = -1
+        elif program[i] == 'd':
+            ls = program[i + 2:i + 6].split(', ')
+            ls[0] = int(ls[0])
+            ls[1] = int(ls[1])
+            if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                l[ls[1]][ls[0]] -= 1
+                l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                if l[ls[1]][ls[0]] == 256:
+                    l[ls[1]][ls[0]] = -1
+        elif program[i] == 'w':
+            ls = program[i + 2:i + 6].split(', ')
+            ls[0] = int(ls[0])
+            ls[1] = int(ls[1])
+            if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                if len(bufer) > 0:
+                    l[ls[1]][ls[0]] = ord(bufer[0])
+                    bufer = bufer[1:]
+                    l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                    if l[ls[1]][ls[0]] == 256:
+                        l[ls[1]][ls[0]] = -1
+        elif program[i] == 's':
+            ls = program[i + 2:i + 6].split(', ')
+            ls[0] = int(ls[0])
+            ls[1] = int(ls[1])
+            if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                x, y = ls[0], ls[1]
+        elif program[i] == 'f':
+            i, x, y, bufer = cycle(l, x, y, program, bufer, i)
+        elif program[i] == 'p':
+            printer(l)
+        i += 1
+    return rtrn
+def cycle(l, x, y, program, bufer, i):
+    if l[y][x] == -1 or x != None or y != None:
+        a = 1
+        j = i + 1
+        while a != 0:
+            j += 1
+            if program[j] == ']':
+                a -= 1
+            elif program[j] == '[':
+                a += 1
+    while l[y][x] != -1:
+        j = i + 1
+        while program[j] != ']':
+            if program[j] == 'i':
+                ls = program[j + 2:j + 6].split(', ')
+                ls[0] = int(ls[0])
+                ls[1] = int(ls[1])
+                if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                    l[ls[1]][ls[0]] += 1
+                    l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                    if l[ls[1]][ls[0]] == 256:
+                        l[ls[1]][ls[0]] = -1
+            elif program[j] == 'd':
+                ls = program[j + 2:j + 6].split(', ')
+                ls[0] = int(ls[0])
+                ls[1] = int(ls[1])
+                if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                    l[ls[1]][ls[0]] -= 1
+                    l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                    if l[ls[1]][ls[0]] == 256:
+                        l[ls[1]][ls[0]] = -1
+            elif program[j] == 'w':
+                ls = program[j + 2:j + 6].split(', ')
+                ls[0] = int(ls[0])
+                ls[1] = int(ls[1])
+                if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                    if len(bufer) > 0:
+                        l[ls[1]][ls[0]] = ord(bufer[0])
+                        bufer = bufer[1:]
+                        l[ls[1]][ls[0]] = l[ls[1]][ls[0]] % 257
+                        if l[ls[1]][ls[0]] == 256:
+                            l[ls[1]][ls[0]] = -1
+            elif program[j] == 's':
+                ls = program[j + 2:j + 6].split(', ')
+                ls[0] = int(ls[0])
+                ls[1] = int(ls[1])
+                if 0 <= ls[1] <= len(l) and 0 <= ls[0] <= len(l[0]):
+                    x, y = ls[0], ls[1]
+            elif program[j] == 'f':
+                j, x, y, bufer = cycle(l, x, y, program, bufer, j)
+            j += 1
+    return j, x, y, bufer
+def printer(l):
+    global rtrn
+    t = 0
+    while True:
+        for i in range(len(l)):
+            for j in range(len(l[i])):
+                if l[i][j] != -1:
+                    rtrn += chr(l[i][j])
+                else:
+                    t = 1
+                    break
+            if t == 1:
+                break
+        if t == 1:
+            break
