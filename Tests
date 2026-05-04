@@ -1,0 +1,49 @@
+from Язык import run_code
+def test_cycle():
+    assert ord(run_code('''i(2, 0)
+                       i(2, 0)
+                       i(2, 0)
+                       s(2, 0)
+                       f[
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       d(2, 0)
+                       ]
+                       d(1, 0)
+                       p()''')) == 32
+def test_inc():
+    assert ord(run_code("i(0, 0) " * 32 + '''d(1, 0)
+                                        p()''')) == 32
+def test_wrt():
+    assert run_code('''w(0, 0)
+                       d(1, 0)
+                       p()''', 'A') == 'A'
+def test_cycle2():
+    assert ord(run_code('''i(3, 0)
+                       i(3, 0)
+                       i(3, 0)
+                       s(3, 0)
+                       f[
+                       s(3, 0)
+                       i(2, 0)
+                       s(2, 0)
+                       f[
+                       s(2, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       i(0, 0)
+                       d(2, 0)
+                       ]
+                       i(2, 0)
+                       s(3, 0)
+                       d(3, 0)
+                       ]
+                       d(1, 0)
+                       p()''')) == 32
